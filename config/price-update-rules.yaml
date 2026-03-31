@@ -1,0 +1,17 @@
+adjustments:
+  concrete:
+    weekly_variance_pct: 1        # Max ±1% per week
+    annual_trend_pct: 3           # ~3% annual increase
+  steel:
+    weekly_variance_pct: 3        # More volatile
+    annual_trend_pct: 2
+  lumber:
+    weekly_variance_pct: 5        # Most volatile
+    annual_trend_pct: 4
+  general:
+    weekly_variance_pct: 1
+    annual_trend_pct: 2.5
+
+labor:
+  annual_increase_pct: 3.5        # Average annual labor rate increase
+  weekly_prorate: true            # Apply 1/52 of annual increase each week

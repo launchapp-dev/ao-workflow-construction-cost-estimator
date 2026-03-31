@@ -1,0 +1,44 @@
+material_code,description,unit,base_price_usd,last_updated,source
+concrete_3000psi,Ready-mix concrete 3000 PSI,cubic_yard,145.00,2026-03-31,RSMeans
+concrete_4000psi,Ready-mix concrete 4000 PSI,cubic_yard,165.00,2026-03-31,RSMeans
+rebar_4,Rebar #4 deformed,linear_foot,1.25,2026-03-31,RSMeans
+rebar_5,Rebar #5 deformed,linear_foot,1.85,2026-03-31,RSMeans
+rebar_6,Rebar #6 deformed,linear_foot,2.50,2026-03-31,RSMeans
+wire_mesh,Welded wire mesh 6x6-W2.9,sqft,0.45,2026-03-31,RSMeans
+steel_w_beam,Structural W-beam,pound,0.95,2026-03-31,RSMeans
+steel_tube,Structural HSS tube,pound,1.10,2026-03-31,RSMeans
+steel_deck,Corrugated steel deck 20ga,sqft,3.50,2026-03-31,RSMeans
+steel_angle,Structural angle iron,pound,0.85,2026-03-31,RSMeans
+lumber_2x4,2x4 SPF 8ft stud,each,4.50,2026-03-31,Lumber futures
+lumber_2x6,2x6 SPF 8ft,each,6.75,2026-03-31,Lumber futures
+lumber_2x8,2x8 SPF 12ft,each,10.25,2026-03-31,Lumber futures
+lumber_2x10,2x10 SPF 12ft,each,14.50,2026-03-31,Lumber futures
+plywood_3_4,Plywood 3/4" 4x8 sheathing,sheet,52.00,2026-03-31,Lumber futures
+osb_7_16,OSB 7/16" 4x8 sheathing,sheet,18.50,2026-03-31,Lumber futures
+drywall_1_2,Gypsum board 1/2" 4x8,sheet,12.50,2026-03-31,USG/National
+drywall_5_8_fire,Gypsum board 5/8" fire-rated 4x8,sheet,16.75,2026-03-31,USG/National
+joint_compound,Joint compound 5-gal bucket,bucket,18.00,2026-03-31,USG/National
+drywall_tape,Paper tape 500ft roll,roll,5.50,2026-03-31,USG/National
+roofing_tpo_60mil,TPO membrane 60-mil,sqft,1.85,2026-03-31,RSMeans
+roofing_insulation_r30,Polyiso insulation R-30,sqft,2.10,2026-03-31,RSMeans
+roofing_flashing,Aluminum flashing,linear_foot,3.25,2026-03-31,RSMeans
+wire_12_2,Wire 12/2 Romex NM,linear_foot,0.65,2026-03-31,RSMeans
+wire_10_3,Wire 10/3 Romex NM,linear_foot,1.15,2026-03-31,RSMeans
+conduit_3_4_emt,Conduit 3/4" EMT,linear_foot,1.40,2026-03-31,RSMeans
+panel_200a,Panel 200A main breaker,each,450.00,2026-03-31,RSMeans
+fixture_led_2x4,LED troffer 2x4 fixture,each,85.00,2026-03-31,RSMeans
+fixture_recessed,Recessed LED 6" downlight,each,35.00,2026-03-31,RSMeans
+pipe_copper_3_4,Copper pipe 3/4" Type L,linear_foot,4.50,2026-03-31,RSMeans
+pipe_pvc_4in,PVC pipe 4" DWV schedule 40,linear_foot,2.75,2026-03-31,RSMeans
+fixture_toilet,Commercial toilet flush valve,each,350.00,2026-03-31,RSMeans
+fixture_sink,Commercial lavatory,each,275.00,2026-03-31,RSMeans
+fixture_urinal,Commercial urinal,each,425.00,2026-03-31,RSMeans
+duct_galv_12in,Galvanized duct 12" round,linear_foot,8.50,2026-03-31,RSMeans
+duct_flex_8in,Flex duct 8" insulated,linear_foot,3.75,2026-03-31,RSMeans
+hvac_unit_5ton,HVAC split system 5-ton,each,8500.00,2026-03-31,RSMeans
+thermostat_smart,Smart programmable thermostat,each,225.00,2026-03-31,RSMeans
+carpet_tile,Commercial carpet tile,sqft,3.50,2026-03-31,RSMeans
+porcelain_tile,Porcelain tile 12x12,sqft,5.25,2026-03-31,RSMeans
+paint_interior,Interior latex paint,gallon,38.00,2026-03-31,RSMeans
+ceiling_tile_2x4,Suspended acoustic ceiling 2x4,sqft,2.75,2026-03-31,RSMeans
+curtain_wall,Curtain wall glazing system,sqft,85.00,2026-03-31,RSMeans

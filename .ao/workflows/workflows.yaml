@@ -1,0 +1,62 @@
+default_workflow_ref: estimate-project
+
+workflows:
+  # ─── Primary: Full Estimation Pipeline ────────────────────────────────────
+  - id: estimate-project
+    name: "Estimate Project"
+    description: "Full construction cost estimation pipeline — scope to bid package"
+    phases:
+      - read-project-scope
+      - assess-scope-completeness:
+          on_verdict:
+            rework:
+              target: read-project-scope
+            fail:
+              target: read-project-scope
+          max_rework_attempts: 2
+      - perform-quantity-takeoff
+      - calculate-material-costs
+      - calculate-labor-costs
+      - calculate-equipment-costs
+      - aggregate-costs
+      - assemble-bid
+      - assess-estimate-confidence:
+          on_verdict:
+            needs-review:
+              target: manual-review-gate
+            rework:
+              target: calculate-labor-costs
+            fail:
+              target: read-project-scope
+          max_rework_attempts: 2
+      - compare-to-benchmarks
+      - export-bid-csv
+    post_success:
+      merge:
+        strategy: squash
+        target_branch: main
+        create_pr: true
+        auto_merge: true
+        cleanup_worktree: true
+
+  # ─── Sub-workflow: Compare Subcontractor Bids ──────────────────────────────
+  - id: compare-sub-bids-workflow
+    name: "Compare Sub Bids"
+    description: "Analyze and rank subcontractor bids received for a project"
+    phases:
+      - compare-sub-bids
+      - generate-bid-comparison-report
+
+  # ─── Scheduled: Weekly Price Database Update ──────────────────────────────
+  - id: update-prices
+    name: "Update Material Prices"
+    description: "Refresh material price database with current market data"
+    phases:
+      - update-material-prices
+
+  # ─── Scheduled: Monthly Benchmark Analysis ────────────────────────────────
+  - id: monthly-benchmark-analysis
+    name: "Monthly Benchmark Analysis"
+    description: "Analyze historical project database and publish market report"
+    phases:
+      - run-monthly-benchmark-analysis

@@ -1,0 +1,25 @@
+waste_factors:
+  concrete: 0.10                  # 10% waste
+  lumber: 0.12                    # 12% waste (cuts, defects)
+  drywall: 0.15                   # 15% waste (cuts, damage)
+  roofing: 0.10
+  electrical_wire: 0.15
+  plumbing_pipe: 0.10
+  paint: 0.08
+
+productivity_factors:
+  winter: 0.85                    # 15% productivity loss in winter
+  summer: 1.0
+  urban: 0.90                     # 10% productivity loss in dense urban areas
+  rural: 1.0
+  overtime: 0.75                  # Diminished returns on overtime hours
+
+crew_sizes:
+  concrete: 4
+  framing: 3
+  electrical: 2
+  plumbing: 2
+  hvac: 3
+  drywall: 3
+  roofing: 4
+  painting: 2

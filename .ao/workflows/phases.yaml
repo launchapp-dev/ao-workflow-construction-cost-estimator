@@ -1,0 +1,393 @@
+phases:
+  # ─── Per-Project Estimation Pipeline ───────────────────────────────────────
+
+  read-project-scope:
+    mode: agent
+    agent: scope-reader
+    directive: |
+      Read the project scope file for the current project.
+      The project ID is provided in the task title (e.g., "proj-2024-001").
+
+      1. Locate the scope file at data/projects/<project-id>/scope.json
+      2. Parse all divisions (sitework, foundation, structure, envelope, interiors, MEP)
+      3. Extract material categories, rough quantities, and trade requirements
+      4. Assess scope completeness percentage
+      5. List any missing information that would block accurate estimation
+
+      Write parsed results to data/projects/<project-id>/parsed-scope.json.
+      Return JSON with: {project_id, scope_completeness, material_count, trades_required, missing_information}
+    output_contract:
+      required_fields: [project_id, scope_completeness, material_count, trades_required]
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  assess-scope-completeness:
+    mode: agent
+    agent: scope-reader
+    directive: |
+      Review the parsed scope at data/projects/<project-id>/parsed-scope.json.
+
+      Make a decision on whether the scope is sufficient to proceed with estimation:
+        - verdict "proceed": scope_completeness >= 75% and no critical missing items
+        - verdict "rework": scope_completeness < 75% or critical items missing (foundation type,
+          structural system, MEP scope, building area). Set reason to the specific missing items.
+        - verdict "fail": scope file not found or fundamentally incomplete (< 30%)
+
+      Return decision JSON as the final line:
+      {"verdict": "<proceed|rework|fail>", "reasoning": "<explanation>"}
+    decision_contract:
+      required_fields: [verdict, reasoning]
+      valid_verdicts: [proceed, rework, fail]
+
+  perform-quantity-takeoff:
+    mode: agent
+    agent: quantity-estimator
+    directive: |
+      Perform a detailed quantity takeoff for the project.
+
+      1. Read data/projects/<project-id>/parsed-scope.json
+      2. Apply industry-standard quantity formulas for each material category:
+         - Concrete: calculate CY from dimensions with waste factors
+         - Steel: calculate tons from member descriptions
+         - Wood framing: calculate BF/LF from floor plan and height
+         - Roofing: calculate squares from roof area
+         - Drywall: calculate SF of walls and ceilings
+         - Finishes: calculate SF of flooring, ceiling tile, paint
+         - Glazing: count window/door units and total SF
+      3. Note confidence level (high/medium/low) for each line item
+      4. Flag items where scope description was too vague for precise calculation
+
+      Write takeoff to data/projects/<project-id>/quantity-takeoff.json.
+      Return JSON: {project_id, total_line_items, low_confidence_count, takeoff_complete}
+    output_contract:
+      required_fields: [project_id, total_line_items, takeoff_complete]
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  calculate-material-costs:
+    mode: agent
+    agent: material-pricer
+    directive: |
+      Apply current market pricing to the quantity takeoff.
+
+      1. Read data/projects/<project-id>/quantity-takeoff.json
+      2. Load data/price-db/materials-current.csv for unit prices
+      3. Load data/price-db/regional-indices.json and apply the correct state/city index
+      4. Match each quantity line to a price, calculate extended cost
+      5. Flag items that couldn't be priced from the database
+      6. Apply escalation if project start is more than 6 months from today
+
+      Write material costs to data/projects/<project-id>/material-costs.json.
+      Return JSON: {project_id, material_cost_total, unpriced_count, pricing_confidence}
+    output_contract:
+      required_fields: [project_id, material_cost_total, pricing_confidence]
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  calculate-labor-costs:
+    mode: agent
+    agent: labor-estimator
+    directive: |
+      Estimate labor costs by trade for the project.
+
+      1. Read data/projects/<project-id>/quantity-takeoff.json
+      2. Load data/labor-rates/production-rates.json — use these rates for each operation
+      3. Load data/labor-rates/wage-rates.json — use the rates for the project state
+      4. Calculate crew hours and costs for each trade: concrete, steel, framing,
+         roofing, drywall, finishes, electrical, plumbing, HVAC, fire protection, sitework
+      5. Apply prevailing wage rates and burden rates
+      6. Calculate total labor cost and labor cost per SF
+
+      Write labor costs to data/projects/<project-id>/labor-costs.json.
+      Return JSON: {project_id, total_labor_cost, total_crew_hours, labor_cost_per_sf, trades_estimated}
+    output_contract:
+      required_fields: [project_id, total_labor_cost, total_crew_hours, trades_estimated]
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  calculate-equipment-costs:
+    mode: agent
+    agent: equipment-planner
+    directive: |
+      Calculate equipment rental costs for the project.
+
+      1. Read data/projects/<project-id>/quantity-takeoff.json and labor-costs.json
+      2. Determine equipment needs based on scope (crane, excavator, concrete pump, lifts, etc.)
+      3. Estimate rental duration by construction phase
+      4. Apply weekly rates from data/price-db/equipment-rates.json
+      5. Add mobilization/demobilization costs for major equipment
+
+      Write equipment costs to data/projects/<project-id>/equipment-costs.json.
+      Return JSON: {project_id, total_equipment_cost, construction_duration_weeks, equipment_items_count}
+    output_contract:
+      required_fields: [project_id, total_equipment_cost, construction_duration_weeks]
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  # ─── Python aggregation command phase ──────────────────────────────────────
+
+  aggregate-costs:
+    mode: command
+    command:
+      program: python3
+      args:
+        - scripts/aggregate_costs.py
+        - "{{subject_title}}"
+      cwd_mode: project_root
+      timeout_secs: 60
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  # ─── Bid Assembly ──────────────────────────────────────────────────────────
+
+  assemble-bid:
+    mode: agent
+    agent: bid-assembler
+    directive: |
+      Assemble the complete bid package for the project.
+
+      1. Read data/projects/<project-id>/material-costs.json
+      2. Read data/projects/<project-id>/labor-costs.json
+      3. Read data/projects/<project-id>/equipment-costs.json
+      4. Read data/projects/<project-id>/aggregated-costs.json (from the Python step)
+      5. Read data/bid-config.json for markup percentages (use defaults if missing)
+      6. Apply all markups: general conditions, overhead, profit, contingency
+      7. Generate a complete professional bid package with:
+         - CSI division breakdown
+         - Direct cost summary
+         - Markup detail
+         - Total bid price
+         - Cost per SF
+         - Inclusions, exclusions, and assumptions
+
+      Write bid to reports/<project-id>-bid-package.md and data/projects/<project-id>/final-bid.json.
+      Return JSON: {project_id, direct_cost_total, markup_total, total_bid_price, cost_per_sf,
+                    contingency_pct_applied, bid_ready, low_confidence_flags}
+    output_contract:
+      required_fields: [project_id, total_bid_price, cost_per_sf, bid_ready]
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  # ─── Confidence Assessment ─────────────────────────────────────────────────
+
+  assess-estimate-confidence:
+    mode: agent
+    agent: bid-assembler
+    directive: |
+      Review the completed estimate and assess its confidence level.
+
+      Read data/projects/<project-id>/final-bid.json and all source cost files.
+
+      Assess confidence based on:
+        - low_confidence_count in quantity takeoff (>5 items → lower confidence)
+        - unpriced_count in material costs (>3 items → lower confidence)
+        - scope_completeness from parsed scope (<80% → lower confidence)
+        - any low_confidence_flags in the bid assembly
+
+      Confidence levels:
+        - "high": scope complete, <3 low-confidence items, all materials priced, estimate within normal range
+        - "moderate": some ambiguity but estimate is defensible, <8 low-confidence items
+        - "low": significant scope gaps, >8 low-confidence items, or major unpriced categories
+        - "insufficient-data": fundamentally incomplete scope, cannot produce reliable estimate
+
+      Bid readiness:
+        - "ready": high or moderate confidence, no critical flags
+        - "needs-review": low confidence or significant flags — needs QA before client delivery
+        - "incomplete": insufficient data, must get more scope before proceeding
+
+      Return decision JSON as the final line:
+      {"verdict": "<ready|needs-review|rework|fail>",
+       "reasoning": "<explanation of confidence level and key risk factors>",
+       "estimate_confidence": "<high|moderate|low|insufficient-data>",
+       "bid_readiness": "<ready|needs-review|incomplete>"}
+    decision_contract:
+      required_fields: [verdict, reasoning, estimate_confidence, bid_readiness]
+      valid_verdicts: [ready, needs-review, rework, fail]
+
+  # ─── Benchmark Comparison ──────────────────────────────────────────────────
+
+  compare-to-benchmarks:
+    mode: agent
+    agent: benchmark-analyst
+    directive: |
+      Compare this project's estimate to historical benchmarks.
+
+      1. Read data/projects/<project-id>/final-bid.json
+      2. Read data/benchmarks/historical-projects.json
+      3. Filter comparable projects: same project_type, ±30% of gross SF, same region
+      4. Calculate benchmark statistics (median, P10, P90, std dev) for peer group
+      5. Calculate this project's percentile rank and variance from median
+      6. Flag any CSI division ratios that are unusual compared to benchmark
+      7. Append this project to the historical database for future benchmarking
+      8. Write benchmark comparison to data/projects/<project-id>/benchmark-comparison.json
+
+      Return JSON: {project_id, comparable_projects_count, this_project_cost_per_sf,
+                    median_benchmark_per_sf, variance_pct, within_normal_range, flags_count}
+    output_contract:
+      required_fields: [project_id, comparable_projects_count, within_normal_range]
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  # ─── Manual Review Gate ────────────────────────────────────────────────────
+
+  manual-review-gate:
+    mode: manual
+    directive: |
+      MANUAL REVIEW REQUIRED — Estimate flagged for human review before delivery.
+
+      The estimate confidence is below threshold or the cost varies significantly from benchmarks.
+
+      Review checklist:
+      1. Open reports/<project-id>-bid-package.md — review the full bid document
+      2. Check data/projects/<project-id>/benchmark-comparison.json — understand the variance
+      3. Check data/projects/<project-id>/final-bid.json — review low_confidence_flags
+      4. Review data/projects/<project-id>/quantity-takeoff.json for flagged low-confidence items
+
+      Actions you may take:
+        - Add notes/corrections to data/projects/<project-id>/reviewer-notes.json
+        - Update scope at data/projects/<project-id>/scope.json and re-trigger the workflow
+        - Approve the estimate as-is if the variance is explained and defensible
+
+      When done, select:
+        - "approve" to finalize and send to client
+        - "rework" to trigger re-estimation with corrected scope
+
+  # ─── Subcontractor Bid Comparison ─────────────────────────────────────────
+
+  compare-sub-bids:
+    mode: command
+    command:
+      program: python3
+      args:
+        - scripts/compare_sub_bids.py
+        - "{{subject_title}}"
+      cwd_mode: project_root
+      timeout_secs: 90
+
+  generate-bid-comparison-report:
+    mode: agent
+    agent: benchmark-analyst
+    directive: |
+      Analyze subcontractor bids received for this project and produce a comparison report.
+
+      1. Read data/projects/<project-id>/sub-bids.json (array of subcontractor bid submissions)
+         Each entry: {sub_name, trade, bid_amount, inclusions, exclusions, qualifications, bid_date}
+      2. Read data/projects/<project-id>/labor-costs.json and material-costs.json for the internal estimate
+      3. For each trade with multiple bids:
+         - Rank bids lowest to highest
+         - Calculate spread between low and high bids ($ and %)
+         - Flag trades where spread > 20% (typically indicates scope misalignment)
+         - Compare each bid to the internal estimate for the same trade
+      4. Identify the "apparent low bidder" for each trade
+      5. Flag any bids that seem unrealistically low (<75% of internal estimate) as potential "scope miss"
+      6. Recommend award or further scope clarification for each trade
+
+      Write report to reports/<project-id>-sub-bid-comparison.md
+      and data/projects/<project-id>/sub-bid-analysis.json.
+
+      Return JSON: {project_id, trades_analyzed, low_bids_accepted, scope_miss_flags, total_sub_cost}
+    output_contract:
+      required_fields: [project_id, trades_analyzed, total_sub_cost]
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  # ─── Price Database Update ─────────────────────────────────────────────────
+
+  update-material-prices:
+    mode: agent
+    agent: material-pricer
+    directive: |
+      Update the material price database with current market data.
+
+      Fetch current prices from public sources and update data/price-db/materials-current.csv:
+
+      1. Use the fetch MCP to get current commodity pricing from public data sources:
+         - Ready-mix concrete: check regional pricing (typical range: $120-180/CY)
+         - Structural steel (W-shapes): check mill/service center pricing (typical: $0.60-0.90/lb)
+         - Dimensional lumber (2x4, 2x6, 2x8): framing lumber futures ($/MBF)
+         - OSB sheathing: panel pricing ($/MSF)
+         - Drywall (5/8" type X): $/sheet
+         - Roofing (TPO membrane): $/SF installed
+         - Copper wire (#12 AWG): $/1000ft
+         - PVC pipe (4" DWV): $/LF
+
+      2. Update each row in materials-current.csv with the new price and today's date
+      3. Log the changes to data/price-db/price-history.json (append new daily record)
+      4. Note any materials with significant price changes (>5% from previous week)
+
+      After updating, write a brief market note to data/price-db/market-notes.md
+      summarizing price movements and trends.
+
+      Return JSON: {updated_count, price_increases, price_decreases, largest_change_pct, update_timestamp}
+    output_contract:
+      required_fields: [updated_count, update_timestamp]
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  # ─── Monthly Benchmark Analysis ───────────────────────────────────────────
+
+  run-monthly-benchmark-analysis:
+    mode: agent
+    agent: benchmark-analyst
+    directive: |
+      Run the monthly benchmark database analysis and produce a market report.
+
+      1. Read data/benchmarks/historical-projects.json — all historical project data
+      2. Group projects by type (office, retail, industrial, multifamily, healthcare, education)
+         and by region (Northeast, Southeast, Midwest, Southwest, West)
+      3. For each type × region combination with >= 3 data points:
+         - Calculate median $/SF, P25, P75, P90
+         - Identify trend: are recent projects (last 6 months) higher/lower than prior year?
+         - Calculate 12-month price change percentage
+      4. Identify fastest-rising cost categories and regions
+      5. Flag any segments with wide variance (P75/P25 > 1.5× — indicates high market volatility)
+
+      Write report to reports/benchmark-analysis-<YYYY-MM>.md with:
+        - Market overview (1 paragraph)
+        - $/SF table by project type and region
+        - 12-month trend chart (ASCII bar chart)
+        - Segments with unusual volatility
+        - Outlook and recommendations for estimators
+
+      Return JSON: {report_month, segments_analyzed, total_projects_in_db, notable_trends (array)}
+    output_contract:
+      required_fields: [report_month, segments_analyzed, total_projects_in_db]
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  # ─── Format bid as CSV via awk ─────────────────────────────────────────────
+
+  export-bid-csv:
+    mode: command
+    command:
+      program: bash
+      args:
+        - "-c"
+        - |
+          python3 -c "
+          import json, csv, sys
+          project_id = '{{subject_title}}'
+          with open(f'data/projects/{project_id}/final-bid.json') as f:
+              bid = json.load(f)
+          rows = bid.get('line_items', [])
+          out = f'reports/{project_id}-bid-export.csv'
+          with open(out, 'w', newline='') as f:
+              if rows:
+                  writer = csv.DictWriter(f, fieldnames=rows[0].keys())
+                  writer.writeheader()
+                  writer.writerows(rows)
+          print(f'Exported {len(rows)} rows to {out}')
+          "
+      cwd_mode: project_root
+      timeout_secs: 30

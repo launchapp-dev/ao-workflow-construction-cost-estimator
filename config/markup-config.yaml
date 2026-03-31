@@ -1,0 +1,16 @@
+overhead:
+  general_conditions_pct: 10      # Site supervision, temporary facilities
+  insurance_pct: 2.5              # Builder's risk, general liability
+  permits_pct: 1.5                # Building permits, inspections
+  bonding_pct: 1.0                # Performance/payment bonds
+
+profit:
+  default_pct: 8                  # Standard profit margin
+  competitive_pct: 5              # Competitive bid situations
+  negotiated_pct: 12              # Negotiated/sole-source
+
+contingency:
+  simple_pct: 5                   # Well-defined scope, familiar building type
+  moderate_pct: 10                # Some unknowns, standard complexity
+  complex_pct: 15                 # Significant unknowns, unusual building type
+  renovation_pct: 20              # Renovation/remodel (hidden conditions)

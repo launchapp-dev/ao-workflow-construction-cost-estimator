@@ -1,0 +1,27 @@
+{
+  "description": "Equipment weekly rental rates. Mobilization is a one-time delivery/pickup cost.",
+  "last_updated": "2026-03-31",
+  "equipment": [
+    {"equipment_type": "backhoe_medium", "description": "Backhoe loader 90HP", "weekly_rate": 2250, "monthly_rate": 7500, "mobilization_cost": 500},
+    {"equipment_type": "excavator_medium", "description": "Excavator 20-ton", "weekly_rate": 3500, "monthly_rate": 11000, "mobilization_cost": 1200},
+    {"equipment_type": "excavator_large", "description": "Excavator 35-ton", "weekly_rate": 5600, "monthly_rate": 18000, "mobilization_cost": 2000},
+    {"equipment_type": "bulldozer_d6", "description": "Bulldozer Caterpillar D6", "weekly_rate": 3200, "monthly_rate": 10500, "mobilization_cost": 1500},
+    {"equipment_type": "compactor_plate", "description": "Plate compactor 12\" walk-behind", "weekly_rate": 250, "monthly_rate": 800, "mobilization_cost": 0},
+    {"equipment_type": "concrete_pump", "description": "Concrete boom pump 36m", "weekly_rate": 6000, "monthly_rate": 20000, "mobilization_cost": 800},
+    {"equipment_type": "concrete_mixer_transit", "description": "Transit mixer (per load, not rental)", "weekly_rate": 1200, "monthly_rate": 4000, "mobilization_cost": 0},
+    {"equipment_type": "crane_25ton", "description": "Rough terrain crane 25-ton", "weekly_rate": 7500, "monthly_rate": 25000, "mobilization_cost": 2500},
+    {"equipment_type": "crane_50ton", "description": "Hydraulic crane 50-ton", "weekly_rate": 14000, "monthly_rate": 45000, "mobilization_cost": 4000},
+    {"equipment_type": "crane_100ton", "description": "Crawler crane 100-ton", "weekly_rate": 25000, "monthly_rate": 80000, "mobilization_cost": 8000},
+    {"equipment_type": "scissor_lift_19ft", "description": "Electric scissor lift 19ft", "weekly_rate": 875, "monthly_rate": 2800, "mobilization_cost": 100},
+    {"equipment_type": "scissor_lift_26ft", "description": "Electric scissor lift 26ft", "weekly_rate": 1100, "monthly_rate": 3500, "mobilization_cost": 150},
+    {"equipment_type": "boom_lift_40ft", "description": "Articulating boom lift 40ft", "weekly_rate": 1750, "monthly_rate": 5500, "mobilization_cost": 200},
+    {"equipment_type": "telehandler", "description": "Telescopic handler 8000 lb", "weekly_rate": 2100, "monthly_rate": 6800, "mobilization_cost": 300},
+    {"equipment_type": "forklift_6000lb", "description": "Rough terrain forklift 6000 lb", "weekly_rate": 1400, "monthly_rate": 4500, "mobilization_cost": 200},
+    {"equipment_type": "scaffolding_frame", "description": "Frame scaffold per 5x7 section/week", "weekly_rate": 50, "monthly_rate": 150, "mobilization_cost": 300},
+    {"equipment_type": "job_site_trailer", "description": "Office trailer 10x40 ft", "weekly_rate": 350, "monthly_rate": 1100, "mobilization_cost": 500},
+    {"equipment_type": "dumpster_30yd", "description": "30 cubic yard dumpster", "weekly_rate": 175, "monthly_rate": 550, "mobilization_cost": 150},
+    {"equipment_type": "generator_100kw", "description": "Diesel generator 100kW temporary power", "weekly_rate": 600, "monthly_rate": 1900, "mobilization_cost": 100},
+    {"equipment_type": "portable_toilet", "description": "Portable toilet with weekly service", "weekly_rate": 75, "monthly_rate": 240, "mobilization_cost": 0},
+    {"equipment_type": "air_compressor_185cfm", "description": "Air compressor 185 CFM trailer-mounted", "weekly_rate": 450, "monthly_rate": 1400, "mobilization_cost": 100}
+  ]
+}

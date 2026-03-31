@@ -1,0 +1,59 @@
+{
+  "description": "Prevailing wage rates by state and trade. burden_rate covers payroll taxes, benefits, insurance (typically 35-45%).",
+  "last_updated": "2026-03-31",
+  "default_burden_rate": 0.42,
+  "by_state": {
+    "TX": {
+      "carpenter": {"journeyman_rate": 38.00, "apprentice_rate": 25.00, "foreman_rate": 45.00, "benefit_rate": 8.50, "burden_rate": 0.40},
+      "ironworker": {"journeyman_rate": 45.00, "apprentice_rate": 30.00, "foreman_rate": 54.00, "benefit_rate": 10.00, "burden_rate": 0.40},
+      "electrician": {"journeyman_rate": 55.00, "apprentice_rate": 36.00, "foreman_rate": 65.00, "benefit_rate": 12.00, "burden_rate": 0.42},
+      "plumber": {"journeyman_rate": 52.00, "apprentice_rate": 34.00, "foreman_rate": 62.00, "benefit_rate": 11.50, "burden_rate": 0.42},
+      "hvac_tech": {"journeyman_rate": 48.00, "apprentice_rate": 32.00, "foreman_rate": 58.00, "benefit_rate": 11.00, "burden_rate": 0.42},
+      "laborer": {"journeyman_rate": 28.00, "apprentice_rate": 20.00, "foreman_rate": 34.00, "benefit_rate": 6.50, "burden_rate": 0.38},
+      "roofer": {"journeyman_rate": 42.00, "apprentice_rate": 28.00, "foreman_rate": 50.00, "benefit_rate": 9.50, "burden_rate": 0.40},
+      "drywaller": {"journeyman_rate": 35.00, "apprentice_rate": 23.00, "foreman_rate": 42.00, "benefit_rate": 8.00, "burden_rate": 0.40},
+      "painter": {"journeyman_rate": 32.00, "apprentice_rate": 22.00, "foreman_rate": 38.00, "benefit_rate": 7.50, "burden_rate": 0.38},
+      "glazier": {"journeyman_rate": 50.00, "apprentice_rate": 33.00, "foreman_rate": 60.00, "benefit_rate": 11.50, "burden_rate": 0.42},
+      "flooring_installer": {"journeyman_rate": 36.00, "apprentice_rate": 24.00, "foreman_rate": 43.00, "benefit_rate": 8.00, "burden_rate": 0.38}
+    },
+    "CA": {
+      "carpenter": {"journeyman_rate": 62.00, "apprentice_rate": 40.00, "foreman_rate": 74.00, "benefit_rate": 15.00, "burden_rate": 0.45},
+      "ironworker": {"journeyman_rate": 72.00, "apprentice_rate": 47.00, "foreman_rate": 86.00, "benefit_rate": 17.00, "burden_rate": 0.45},
+      "electrician": {"journeyman_rate": 82.00, "apprentice_rate": 54.00, "foreman_rate": 98.00, "benefit_rate": 19.00, "burden_rate": 0.45},
+      "plumber": {"journeyman_rate": 78.00, "apprentice_rate": 51.00, "foreman_rate": 93.00, "benefit_rate": 18.00, "burden_rate": 0.45},
+      "hvac_tech": {"journeyman_rate": 74.00, "apprentice_rate": 48.00, "foreman_rate": 88.00, "benefit_rate": 17.00, "burden_rate": 0.45},
+      "laborer": {"journeyman_rate": 48.00, "apprentice_rate": 32.00, "foreman_rate": 58.00, "benefit_rate": 12.00, "burden_rate": 0.42},
+      "roofer": {"journeyman_rate": 65.00, "apprentice_rate": 42.00, "foreman_rate": 78.00, "benefit_rate": 15.00, "burden_rate": 0.42},
+      "drywaller": {"journeyman_rate": 58.00, "apprentice_rate": 38.00, "foreman_rate": 70.00, "benefit_rate": 13.50, "burden_rate": 0.42},
+      "painter": {"journeyman_rate": 52.00, "apprentice_rate": 34.00, "foreman_rate": 62.00, "benefit_rate": 12.50, "burden_rate": 0.42},
+      "glazier": {"journeyman_rate": 75.00, "apprentice_rate": 49.00, "foreman_rate": 90.00, "benefit_rate": 17.50, "burden_rate": 0.45},
+      "flooring_installer": {"journeyman_rate": 55.00, "apprentice_rate": 36.00, "foreman_rate": 66.00, "benefit_rate": 13.00, "burden_rate": 0.42}
+    },
+    "NY": {
+      "carpenter": {"journeyman_rate": 70.00, "apprentice_rate": 45.00, "foreman_rate": 84.00, "benefit_rate": 18.00, "burden_rate": 0.45},
+      "ironworker": {"journeyman_rate": 85.00, "apprentice_rate": 55.00, "foreman_rate": 102.00, "benefit_rate": 21.00, "burden_rate": 0.45},
+      "electrician": {"journeyman_rate": 95.00, "apprentice_rate": 62.00, "foreman_rate": 114.00, "benefit_rate": 23.00, "burden_rate": 0.45},
+      "plumber": {"journeyman_rate": 90.00, "apprentice_rate": 59.00, "foreman_rate": 108.00, "benefit_rate": 22.00, "burden_rate": 0.45},
+      "hvac_tech": {"journeyman_rate": 82.00, "apprentice_rate": 54.00, "foreman_rate": 98.00, "benefit_rate": 20.00, "burden_rate": 0.45},
+      "laborer": {"journeyman_rate": 55.00, "apprentice_rate": 36.00, "foreman_rate": 66.00, "benefit_rate": 14.00, "burden_rate": 0.42},
+      "roofer": {"journeyman_rate": 72.00, "apprentice_rate": 47.00, "foreman_rate": 86.00, "benefit_rate": 18.00, "burden_rate": 0.42},
+      "drywaller": {"journeyman_rate": 65.00, "apprentice_rate": 42.00, "foreman_rate": 78.00, "benefit_rate": 16.00, "burden_rate": 0.42},
+      "painter": {"journeyman_rate": 58.00, "apprentice_rate": 38.00, "foreman_rate": 70.00, "benefit_rate": 14.00, "burden_rate": 0.42},
+      "glazier": {"journeyman_rate": 82.00, "apprentice_rate": 54.00, "foreman_rate": 98.00, "benefit_rate": 20.00, "burden_rate": 0.45},
+      "flooring_installer": {"journeyman_rate": 60.00, "apprentice_rate": 39.00, "foreman_rate": 72.00, "benefit_rate": 15.00, "burden_rate": 0.42}
+    }
+  },
+  "fallback_national_average": {
+    "carpenter": {"journeyman_rate": 45.00, "apprentice_rate": 30.00, "foreman_rate": 54.00, "benefit_rate": 10.50, "burden_rate": 0.42},
+    "ironworker": {"journeyman_rate": 52.00, "apprentice_rate": 34.00, "foreman_rate": 62.00, "benefit_rate": 12.00, "burden_rate": 0.42},
+    "electrician": {"journeyman_rate": 60.00, "apprentice_rate": 39.00, "foreman_rate": 72.00, "benefit_rate": 14.00, "burden_rate": 0.42},
+    "plumber": {"journeyman_rate": 57.00, "apprentice_rate": 37.00, "foreman_rate": 68.00, "benefit_rate": 13.00, "burden_rate": 0.42},
+    "hvac_tech": {"journeyman_rate": 52.00, "apprentice_rate": 34.00, "foreman_rate": 62.00, "benefit_rate": 12.00, "burden_rate": 0.42},
+    "laborer": {"journeyman_rate": 32.00, "apprentice_rate": 22.00, "foreman_rate": 38.00, "benefit_rate": 7.50, "burden_rate": 0.38},
+    "roofer": {"journeyman_rate": 46.00, "apprentice_rate": 30.00, "foreman_rate": 55.00, "benefit_rate": 10.50, "burden_rate": 0.40},
+    "drywaller": {"journeyman_rate": 40.00, "apprentice_rate": 26.00, "foreman_rate": 48.00, "benefit_rate": 9.00, "burden_rate": 0.40},
+    "painter": {"journeyman_rate": 36.00, "apprentice_rate": 24.00, "foreman_rate": 43.00, "benefit_rate": 8.50, "burden_rate": 0.38},
+    "glazier": {"journeyman_rate": 54.00, "apprentice_rate": 35.00, "foreman_rate": 65.00, "benefit_rate": 12.50, "burden_rate": 0.42},
+    "flooring_installer": {"journeyman_rate": 40.00, "apprentice_rate": 26.00, "foreman_rate": 48.00, "benefit_rate": 9.00, "burden_rate": 0.38}
+  }
+}

@@ -1,0 +1,10 @@
+schedules:
+  - id: weekly-price-update
+    cron: "0 6 * * 1"
+    workflow_ref: update-prices
+    enabled: true
+
+  - id: monthly-benchmark
+    cron: "0 8 1 * *"
+    workflow_ref: monthly-benchmark-analysis
+    enabled: true

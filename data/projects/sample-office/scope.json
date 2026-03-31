@@ -1,0 +1,56 @@
+{
+  "project_id": "sample-office",
+  "project_name": "Downtown Office Building",
+  "building_type": "commercial_office",
+  "location": {
+    "city": "Austin",
+    "state": "TX",
+    "region": "south_central"
+  },
+  "dimensions": {
+    "floors": 3,
+    "floor_area_sqft": 5000,
+    "total_sqft": 15000,
+    "floor_height_ft": 12,
+    "footprint_length_ft": 100,
+    "footprint_width_ft": 50
+  },
+  "foundation": {
+    "type": "slab_on_grade",
+    "depth_ft": 1.5,
+    "soil_type": "clay"
+  },
+  "structure": {
+    "type": "steel_frame",
+    "exterior_wall": "curtain_wall_glass",
+    "interior_walls_lf": 800
+  },
+  "roof": {
+    "type": "flat_membrane",
+    "area_sqft": 5200
+  },
+  "systems": {
+    "electrical": {
+      "circuits": 120,
+      "panels": 4,
+      "fixtures": 300
+    },
+    "plumbing": {
+      "fixtures": 30,
+      "pipe_lf": 2000
+    },
+    "hvac": {
+      "type": "central_air",
+      "zones": 12,
+      "tonnage": 45,
+      "duct_lf": 3000
+    }
+  },
+  "finishes": {
+    "interior_wall_sqft": 19200,
+    "flooring_sqft": 15000,
+    "flooring_type": "mixed_carpet_tile",
+    "ceiling_sqft": 15000,
+    "ceiling_type": "suspended_acoustic"
+  }
+}
